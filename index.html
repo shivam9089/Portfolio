@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06060a">
+  <meta name="description" content="Shivam Rathore — full-stack software engineer building React + TypeScript apps, Node.js backends and AI-powered engineering workflows.">
+  <title>Shivam Rathore — Full-stack Software Engineer</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-brand">SR<i>.</i></span>
+      <span class="loader-count mono"><b id="loader-num">0</b>%</span>
+    </div>
+    <div class="loader-bar"><span></span></div>
+    <p class="loader-hint mono">Rendering a universe of pixels</p>
+  </div>
+
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="fallback-orb" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="cursor" aria-hidden="true"><div class="cursor-ring"><span class="cursor-label"></span></div><div class="cursor-dot"></div></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="header">
+    <a class="brand" href="#home" aria-label="Shivam Rathore, home" data-magnetic>SR<i>.</i></a>
+    <div class="header-mid mono"><span class="pulse"></span> Ghaziabad, IN · <span id="clock">--:--</span> IST</div>
+    <nav class="header-links" aria-label="Main">
+      <a href="images/Shivam_Resume.pdf" target="_blank" rel="noopener" class="link-scramble">Resume</a>
+      <a href="#contact" class="pill" data-magnetic>Let’s talk</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="overlay-nav" aria-label="Open menu"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <nav class="overlay-nav" id="overlay-nav" aria-label="Sections">
+    <a href="#home"><i class="mono">00</i>Home</a>
+    <a href="#about"><i class="mono">01</i>About</a>
+    <a href="#experience"><i class="mono">02</i>Experience</a>
+    <a href="#deskflow"><i class="mono">03</i>DeskFlow</a>
+    <a href="#design-to-code"><i class="mono">04</i>Design-to-Code</a>
+    <a href="#orbit-board"><i class="mono">05</i>Orbit Board</a>
+    <a href="#open-source"><i class="mono">06</i>Open Source</a>
+    <a href="#skills"><i class="mono">07</i>Toolkit</a>
+    <a href="#education"><i class="mono">08</i>Education</a>
+    <a href="#contact"><i class="mono">09</i>Contact</a>
+  </nav>
+
+  <nav class="side-nav" aria-label="Section progress">
+    <a href="#home" data-label="Home"></a>
+    <a href="#about" data-label="About"></a>
+    <a href="#experience" data-label="Experience"></a>
+    <a href="#deskflow" data-label="DeskFlow"></a>
+    <a href="#design-to-code" data-label="Design-to-Code"></a>
+    <a href="#orbit-board" data-label="Orbit Board"></a>
+    <a href="#open-source" data-label="Open Source"></a>
+    <a href="#skills" data-label="Toolkit"></a>
+    <a href="#education" data-label="Education"></a>
+    <a href="#contact" data-label="Contact"></a>
+  </nav>
+
+  <main>
+    <!-- 00 HERO -->
+    <section class="hero" id="home" data-scene>
+      <div class="wrap hero-inner">
+        <p class="kicker mono reveal-up"><span class="pulse"></span> Full-stack Software Engineer · Open to new roles</p>
+        <h1 class="hero-title" aria-label="Shivam Rathore">
+          <span class="line" aria-hidden="true"><span class="split">SHIVAM</span></span>
+          <span class="line line-outline" aria-hidden="true"><span class="split">RATHORE</span></span>
+        </h1>
+        <p class="role mono reveal-up"><span class="role-prompt">~/shivam $</span> <span id="role">frontend engineer</span><span class="caret"></span></p>
+        <p class="hero-lead reveal-up">I build full-stack products — React and TypeScript on the front, Node.js, MongoDB and Redis behind — and the AI agents that make building them faster.</p>
+        <div class="hero-cta reveal-up">
+          <a href="#deskflow" class="btn btn-solid" data-magnetic><span>Explore my work</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="images/Shivam_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic><span>View resume</span></a>
+        </div>
+      </div>
+      <div class="wrap hero-foot mono">
+        <div class="socials">
+          <a href="https://github.com/shivam9089" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.880-1.37-.53-1.33-1.28-1.690-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.770 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+          <a href="https://www.linkedin.com/in/shivamrathore-/" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          <a href="mailto:srathore4315@gmail.com" aria-label="Email" data-magnetic>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg></a>
+        </div>
+        <span class="hint-orb">( hover &amp; drag the orb )</span>
+        <a href="#about" class="scroll-cue">Scroll <span class="scroll-line"></span></a>
+      </div>
+    </section>
+
+    <!-- 01 ABOUT -->
+    <section class="section about" id="about" data-scene>
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num mono">01</span><span class="sec-tag mono">/ About</span>
+        </header>
+        <div class="about-grid">
+          <p class="scrub">I build full-stack products — accessible React interfaces and the Node.js services behind them — and look for ways to make the engineering process itself more effective. At SplashLearn I shipped learning products used by hundreds of thousands of children, owning features end to end: from a product need through APIs, UI, accessibility, measurement and release.</p>
+          <figure class="portrait" data-tilt data-reveal>
+            <img src="images/portrait.jpg" alt="Portrait of Shivam Rathore" width="600" height="800" loading="lazy">
+            <figcaption class="mono">Shivam Rathore<br><span>Full-stack · GenAI · Automation</span></figcaption>
+            <span class="glare"></span>
+          </figure>
+        </div>
+        <div class="stats">
+          <div class="stat" data-reveal><b><span data-count="2">0</span>+</b><span class="mono">years in software</span></div>
+          <div class="stat" data-reveal><b><span data-count="1500">0</span>+</b><span class="mono">DSA problems solved</span></div>
+          <div class="stat" data-reveal><b><span data-count="25">0</span>%</b><span class="mono">engagement uplift</span></div>
+          <div class="stat" data-reveal><b><span data-count="20">0</span>%</b><span class="mono">completion increase</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 EXPERIENCE -->
+    <section class="section experience" id="experience" data-scene>
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num mono">02</span><span class="sec-tag mono">/ Experience</span>
+          <h2 class="sec-title">Where I’ve made<br><em>an impact.</em></h2>
+        </header>
+        <div class="timeline">
+          <article class="job glass" data-tilt data-reveal>
+            <span class="glare"></span>
+            <div class="job-top">
+              <span class="badge">SL</span>
+              <div>
+                <h3>Software Engineer</h3>
+                <p class="muted">StudyPad India Pvt. Ltd. (SplashLearn) · Gurugram</p>
+              </div>
+              <span class="when mono">Jan 2025 — Oct 2026</span>
+            </div>
+            <ul>
+              <li>Built high-performance, user-facing web apps with <b>React, TypeScript and Node.js</b>, plus backend services and <b>REST APIs in Express</b> for frontend features.</li>
+              <li>Redesigned the <b>Magical Dashboard</b> into interactive islands instead of a grid — <b>~25% more engagement</b>.</li>
+              <li>Owned an internal React dashboard that let game teams deploy games for review before the main product was ready.</li>
+              <li>Built <b>AI agents &amp; agentic workflows</b>, including <b>SPLASH</b>, which generates frontend, game and backend projects from PRDs; used Claude Code for faster features and Figma-to-UI.</li>
+              <li>Shipped an <b>adaptive algorithm</b> that skips similar content — <b>+20% completion</b> — and A/B-tested improvements while keeping backward compatibility.</li>
+              <li>Achievement celebrations for <b>300K+ users</b>, accessibility for differently abled users, lazy loading, compressed assets and Mixpanel tracking across iPhone, iPad and desktop.</li>
+            </ul>
+            <div class="chips"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>Claude Code</span><span>A/B testing</span><span>a11y</span></div>
+          </article>
+          <article class="job glass" data-tilt data-reveal>
+            <span class="glare"></span>
+            <div class="job-top">
+              <span class="badge badge-alt">SP</span>
+              <div>
+                <h3>Software Development Engineer Intern</h3>
+                <p class="muted">StudyPad India Pvt. Ltd. (SplashLearn)</p>
+              </div>
+              <span class="when mono">Jul 2024 — Jan 2025</span>
+            </div>
+            <ul>
+              <li>Built frontend features and animations with Flutter, ReactJS and TypeScript; migrated a complete screen from React to Flutter.</li>
+              <li>Integrated REST &amp; GraphQL APIs, fixed production bugs, and used Jira and Jenkins for tasks and CI/CD.</li>
+            </ul>
+            <div class="chips"><span>Flutter</span><span>React</span><span>GraphQL</span><span>Jenkins</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 DESKFLOW (flagship) -->
+    <section class="section flagship" id="deskflow" data-scene>
+      <div class="wrap">
+        <header class="sec-head sec-head-row" data-reveal>
+          <div>
+            <span class="sec-num mono">03</span><span class="sec-tag mono">/ Flagship full-stack build</span>
+            <h2 class="sec-title">DeskFlow,<br><em>end to end.</em></h2>
+            <p class="sec-sub">A multi-tenant helpdesk SaaS. Teams get a shared inbox, customers get a portal, and everyone sees updates in real time — with SLA tracking, analytics and AI triage.</p>
+          </div>
+          <div class="flag-links">
+            <a href="https://deskflow-black.vercel.app" target="_blank" rel="noopener" class="btn btn-solid" data-magnetic><span>Live demo</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a href="https://github.com/shivam9089/deskflow" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic><span>Source on GitHub ↗</span></a>
+          </div>
+        </header>
+
+        <div class="flag-grid">
+          <!-- Browser frame: pick a screen and it "loads" -->
+          <figure class="device glass" data-reveal>
+            <div class="device-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="device-url mono">deskflow-black.vercel.app/<b class="device-path">inbox</b></span>
+            </div>
+            <div class="device-screen">
+              <img class="active" data-screen="inbox" src="images/deskflow-inbox.jpg" alt="DeskFlow ticket inbox with views, filters and live counts" width="1440" height="900" loading="lazy">
+              <img data-screen="dashboard" src="images/deskflow-dashboard.jpg" alt="DeskFlow analytics dashboard" width="1440" height="900" loading="lazy">
+              <img data-screen="ticket" src="images/deskflow-ticket.jpg" alt="DeskFlow ticket conversation with internal notes" width="1440" height="900" loading="lazy">
+              <img data-screen="portal" src="images/deskflow-portal.jpg" alt="DeskFlow customer portal" width="1440" height="900" loading="lazy">
+              <span class="scanline" aria-hidden="true"></span>
+            </div>
+            <div class="device-tabs" role="group" aria-label="DeskFlow screens">
+              <button class="active" aria-pressed="true" data-screen="inbox" data-caption="Ticket inbox — views with live counts, filters, full-text search, cursor pagination and an atomic “claim”.">Inbox</button>
+              <button aria-pressed="false" data-screen="dashboard" data-caption="Analytics — created vs resolved, SLA hit rate, agent leaderboard. Timezone-aware, cached in Redis (~1.2 ms).">Dashboard</button>
+              <button aria-pressed="false" data-screen="ticket" data-caption="Ticket — replies, internal notes, typing and “who’s viewing” presence, one-click AI suggested reply.">Ticket</button>
+              <button aria-pressed="false" data-screen="portal" data-caption="Customer portal — customers only ever see their own tickets, and agents’ replies arrive live.">Portal</button>
+            </div>
+            <figcaption class="device-caption">Ticket inbox — views with live counts, filters, full-text search, cursor pagination and an atomic “claim”.</figcaption>
+          </figure>
+
+          <!-- Live architecture -->
+          <div class="arch glass" data-reveal>
+            <span class="mono eyebrow">How a request flows · hover a box</span>
+            <svg class="arch-svg" viewBox="0 0 600 400" role="img" aria-label="DeskFlow architecture: React SPA talks to an Express API over REST and Socket.IO; the API uses MongoDB, Redis, S3 and Gemini; BullMQ workers consume jobs from Redis.">
+              <defs>
+                <path id="e-web-api" d="M150 192 H235"/>
+                <path id="e-api-web" d="M235 210 H150"/>
+                <path id="e-api-mongo" d="M365 200 H450"/>
+                <path id="e-api-redis" d="M300 228 V324"/>
+                <path id="e-redis-worker" d="M365 344 H450"/>
+                <path id="e-worker-redis" d="M450 362 H365"/>
+                <path id="e-worker-mongo" d="M515 324 V228"/>
+                <path id="e-api-s3" d="M300 172 V76"/>
+                <path id="e-web-s3" d="M85 172 V48 H235"/>
+                <path id="e-api-ext" d="M365 180 L450 70"/>
+              </defs>
+              <g class="edges">
+                <use href="#e-web-api"/><use href="#e-api-web"/><use href="#e-api-mongo"/><use href="#e-api-redis"/>
+                <use href="#e-redis-worker"/><use href="#e-worker-redis"/><use href="#e-worker-mongo"/>
+                <use href="#e-api-s3"/><use href="#e-web-s3"/><use href="#e-api-ext"/>
+              </g>
+              <g class="edge-labels mono">
+                <text x="160" y="184">REST</text><text x="160" y="226">Socket.IO</text>
+                <text x="306" y="290">enqueue</text><text x="372" y="336">jobs</text><text x="372" y="378">events</text>
+                <text x="96" y="40">presigned upload</text><text x="306" y="130">URLs</text>
+              </g>
+              <g class="packets">
+                <circle r="3.5" class="pk-lime"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#e-web-api"/></animateMotion></circle>
+                <circle r="3.5" class="pk-ice"><animateMotion dur="1.9s" begin=".6s" repeatCount="indefinite"><mpath href="#e-api-web"/></animateMotion></circle>
+                <circle r="3.5" class="pk-lime"><animateMotion dur="1.4s" begin=".3s" repeatCount="indefinite"><mpath href="#e-api-mongo"/></animateMotion></circle>
+                <circle r="3.5" class="pk-violet"><animateMotion dur="1.7s" begin=".2s" repeatCount="indefinite"><mpath href="#e-api-redis"/></animateMotion></circle>
+                <circle r="3.5" class="pk-violet"><animateMotion dur="1.5s" begin=".9s" repeatCount="indefinite"><mpath href="#e-redis-worker"/></animateMotion></circle>
+                <circle r="3.5" class="pk-ice"><animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite"><mpath href="#e-worker-redis"/></animateMotion></circle>
+                <circle r="3.5" class="pk-violet"><animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite"><mpath href="#e-worker-mongo"/></animateMotion></circle>
+                <circle r="3.5" class="pk-ember"><animateMotion dur="2.4s" begin=".4s" repeatCount="indefinite"><mpath href="#e-web-s3"/></animateMotion></circle>
+                <circle r="3.5" class="pk-ember"><animateMotion dur="2.1s" begin="1s" repeatCount="indefinite"><mpath href="#e-api-ext"/></animateMotion></circle>
+              </g>
+              <g class="nodes">
+                <g class="node" tabindex="0" data-info="React 19 SPA with TanStack Query and Zustand. The same Zod schemas as the API power every form."><rect x="20" y="172" width="130" height="56" rx="12"/><text x="85" y="198">React SPA</text><text x="85" y="215" class="sub">TanStack · Zustand</text></g>
+                <g class="node node-hot" tabindex="0" data-info="Express 5 API: Zod validation, 4-role RBAC and a tenant guard — orgId comes from the JWT, never from the request body."><rect x="235" y="172" width="130" height="56" rx="12"/><text x="300" y="198">Express API</text><text x="300" y="215" class="sub">Zod · RBAC · JWT</text></g>
+                <g class="node" tabindex="0" data-info="MongoDB replica set. Keyset cursor pagination, transactions, and indexes measured with explain(): 93 → 22 ms on 52k tickets."><rect x="450" y="172" width="130" height="56" rx="12"/><text x="515" y="198">MongoDB</text><text x="515" y="215" class="sub">replica set</text></g>
+                <g class="node" tabindex="0" data-info="Redis: BullMQ queues, a versioned analytics cache, the Socket.IO adapter for pub/sub across instances, and rate limits."><rect x="235" y="324" width="130" height="56" rx="12"/><text x="300" y="350">Redis</text><text x="300" y="367" class="sub">queues · cache · pub/sub</text></g>
+                <g class="node" tabindex="0" data-info="BullMQ workers: queued email with retries, idempotent delayed SLA-breach jobs, Gemini auto-triage and auto-close."><rect x="450" y="324" width="130" height="56" rx="12"/><text x="515" y="350">BullMQ workers</text><text x="515" y="367" class="sub">email · SLA · AI</text></g>
+                <g class="node" tabindex="0" data-info="Attachments go straight from the browser to S3 / Cloudflare R2 with presigned URLs, so files never pass through the API."><rect x="235" y="20" width="130" height="56" rx="12"/><text x="300" y="46">S3 / R2</text><text x="300" y="63" class="sub">attachments</text></g>
+                <g class="node" tabindex="0" data-info="Gemini for triage and suggested replies. Customer text is fenced as data, output is validated by Zod, and a fallback chain keeps it optional."><rect x="450" y="20" width="130" height="56" rx="12"/><text x="515" y="46">Gemini AI</text><text x="515" y="63" class="sub">triage · replies</text></g>
+              </g>
+            </svg>
+            <p class="arch-info" aria-live="polite">Requests in lime, background jobs in violet, real-time events in blue, uploads and AI calls in orange.</p>
+          </div>
+        </div>
+
+        <div class="flag-stats">
+          <div data-reveal><b><span data-count="182">0</span></b><span class="mono">API tests · 92% coverage in CI</span></div>
+          <div data-reveal><b>93→<span data-count="22">0</span><small>ms</small></b><span class="mono">analytics on 52k tickets</span></div>
+          <div data-reveal><b>~<span data-count="16500">0</span></b><span class="mono">req/s, cached dashboard</span></div>
+          <div data-reveal><b>−<span data-count="58">0</span>%</b><span class="mono">initial JS per route</span></div>
+        </div>
+
+        <div class="decisions">
+          <article class="decision glass" data-reveal><span class="mono">01</span><h3>Tenant isolation in one place</h3><p>A Mongoose plugin throws if any tenant query forgets to filter by <code>orgId</code>, so a missed filter fails in tests instead of leaking data.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">02</span><h3>Token rotation with reuse detection</h3><p>Opaque, hashed, httpOnly refresh tokens. Reusing an old one revokes the whole session family and disconnects that user’s sockets.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">03</span><h3>No race conditions</h3><p>Atomic per-org ticket counters, a conditional <code>findOneAndUpdate</code> for “claim”, and transactions for signup and deletes.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">04</span><h3>Queues for anything slow</h3><p>Email and AI run in BullMQ with retries and backoff; each ticket schedules its own idempotent SLA-breach job instead of polling.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">05</span><h3>One source of truth</h3><p>The same Zod schemas validate the API, drive the React forms and generate the OpenAPI docs — a test hits every documented route.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">06</span><h3>Real time that scales out</h3><p>Socket.IO with the Redis adapter and scoped rooms, so events reach every instance and customers never receive internal notes.</p></article>
+        </div>
+
+        <div class="chips flag-chips"><span>React 19</span><span>TypeScript</span><span>Node.js</span><span>Express 5</span><span>MongoDB</span><span>Redis</span><span>BullMQ</span><span>Socket.IO</span><span>Zod</span><span>TanStack Query</span><span>Tailwind</span><span>Gemini API</span><span>Vitest</span><span>Playwright</span><span>Docker</span><span>GitHub Actions</span></div>
+      </div>
+    </section>
+
+    <!-- 04 DESIGN-TO-CODE -->
+    <section class="section flagship" id="design-to-code" data-scene>
+      <div class="wrap">
+        <header class="sec-head sec-head-row" data-reveal>
+          <div>
+            <span class="sec-num mono">04</span><span class="sec-tag mono">/ AI agent build</span>
+            <h2 class="sec-title">Design-to-Code,<br><em>self-correcting.</em></h2>
+            <p class="sec-sub">Upload a UI screenshot. An agent writes React + Tailwind for it, renders the code in a sandbox, compares it with the screenshot pixel by pixel, and patches the differences in a loop.</p>
+          </div>
+          <div class="flag-links">
+            <a href="https://shivam9089.github.io/design-to-code/" target="_blank" rel="noopener" class="btn btn-solid" data-magnetic><span>Watch replays</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a href="https://github.com/shivam9089/design-to-code" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic><span>Source on GitHub ↗</span></a>
+          </div>
+        </header>
+
+        <div class="flag-grid flip">
+          <figure class="device glass" data-reveal>
+            <div class="device-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="device-url mono">shivam9089.github.io/design-to-code/#<b class="device-path">replays</b></span>
+            </div>
+            <div class="device-screen">
+              <img class="active" data-screen="replays" src="images/d2c-replays.jpg" alt="Gallery of recorded agent runs with their scores" width="1451" height="733" loading="lazy">
+              <img data-screen="run" src="images/d2c-run.jpg" alt="Agent run streaming its steps next to the rendered preview" width="871" height="440" loading="lazy">
+              <img data-screen="diff" src="images/d2c-diff.jpg" alt="Visual diff with SSIM, pixel and critique scores and numbered problem regions" width="1451" height="733" loading="lazy">
+              <img data-screen="evals" src="images/d2c-evals.jpg" alt="Evals page comparing ablation variants" width="1451" height="733" loading="lazy">
+              <span class="scanline" aria-hidden="true"></span>
+            </div>
+            <div class="device-tabs" role="group" aria-label="Design-to-Code screens">
+              <button class="active" aria-pressed="true" data-screen="replays" data-caption="Recorded runs replayed in the browser — no backend, no keys — from a design-system dashboard to a prompt-injection test.">Replays</button>
+              <button aria-pressed="false" data-screen="run" data-caption="A live run — analysis, colour measurement, retrieval, generation and rendering stream step by step, with cost and tokens.">Agent run</button>
+              <button aria-pressed="false" data-screen="diff" data-caption="Visual diff — SSIM, pixel match and LLM critique combine into one score; the worst regions become the next patch.">Visual diff</button>
+              <button aria-pressed="false" data-screen="evals" data-caption="Evals — 15 screens × 4 ablation variants, with first vs final score, build rate, accessibility, calls and cost.">Evals</button>
+            </div>
+            <figcaption class="device-caption">Recorded runs replayed in the browser — no backend, no keys — from a design-system dashboard to a prompt-injection test.</figcaption>
+          </figure>
+
+          <div class="arch glass" data-reveal>
+            <span class="mono eyebrow">The agent loop · hover a box</span>
+            <svg class="arch-svg" viewBox="0 0 600 410" role="img" aria-label="Agent loop: screenshot, analyze, retrieve, generate, render, evaluate; patch and re-render until good enough; then human review and export.">
+              <defs>
+                <path id="d-shot-analyze" d="M150 48 H235"/>
+                <path id="d-analyze-retrieve" d="M365 48 H450"/>
+                <path id="d-retrieve-gen" d="M515 76 V172"/>
+                <path id="d-gen-render" d="M450 200 H365"/>
+                <path id="d-render-eval" d="M235 200 H150"/>
+                <path id="d-eval-patch" d="M150 222 L235 334"/>
+                <path id="d-patch-render" d="M300 324 V228"/>
+                <path id="d-eval-review" d="M85 228 V324"/>
+                <path id="d-review-export" d="M85 380 V398 H515 V380"/>
+              </defs>
+              <g class="edges">
+                <use href="#d-shot-analyze"/><use href="#d-analyze-retrieve"/><use href="#d-retrieve-gen"/><use href="#d-gen-render"/>
+                <use href="#d-render-eval"/><use href="#d-eval-patch"/><use href="#d-patch-render"/><use href="#d-eval-review"/><use href="#d-review-export"/>
+              </g>
+              <g class="edge-labels mono">
+                <text x="372" y="40">RAG</text><text x="522" y="130">context</text><text x="372" y="192">TSX</text><text x="160" y="192">render</text>
+                <text x="190" y="262">below target</text><text x="306" y="282">re-render</text><text x="20" y="282">good enough</text>
+              </g>
+              <g class="packets">
+                <circle r="3.5" class="pk-lime"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#d-shot-analyze"/></animateMotion></circle>
+                <circle r="3.5" class="pk-lime"><animateMotion dur="1.4s" begin=".4s" repeatCount="indefinite"><mpath href="#d-analyze-retrieve"/></animateMotion></circle>
+                <circle r="3.5" class="pk-lime"><animateMotion dur="1.4s" begin=".8s" repeatCount="indefinite"><mpath href="#d-retrieve-gen"/></animateMotion></circle>
+                <circle r="3.5" class="pk-lime"><animateMotion dur="1.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#d-gen-render"/></animateMotion></circle>
+                <circle r="3.5" class="pk-violet"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#d-render-eval"/></animateMotion></circle>
+                <circle r="3.5" class="pk-violet"><animateMotion dur="1.2s" begin=".4s" repeatCount="indefinite"><mpath href="#d-eval-patch"/></animateMotion></circle>
+                <circle r="3.5" class="pk-violet"><animateMotion dur="1.2s" begin=".8s" repeatCount="indefinite"><mpath href="#d-patch-render"/></animateMotion></circle>
+                <circle r="3.5" class="pk-ice"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite"><mpath href="#d-eval-review"/></animateMotion></circle>
+                <circle r="3.5" class="pk-ember"><animateMotion dur="2.6s" begin="1s" repeatCount="indefinite"><mpath href="#d-review-export"/></animateMotion></circle>
+              </g>
+              <g class="nodes">
+                <g class="node" tabindex="0" data-info="Input: a UI screenshot. The image is treated as data — a hostile screenshot asking the agent to steal cookies was ignored in 4 of 4 runs."><rect x="20" y="20" width="130" height="56" rx="12"/><text x="85" y="46">Screenshot</text><text x="85" y="63" class="sub">input · untrusted</text></g>
+                <g class="node" tabindex="0" data-info="Analyze: the model describes the layout and sections, and colours are measured from pixels rather than guessed."><rect x="235" y="20" width="130" height="56" rx="12"/><text x="300" y="46">Analyze</text><text x="300" y="63" class="sub">layout · colours</text></g>
+                <g class="node" tabindex="0" data-info="Hybrid RAG over component docs, icons, design systems and past runs: pgvector + full-text + a reranker. Recall@5 0.96 vs 0.90 for vectors alone."><rect x="450" y="20" width="130" height="56" rx="12"/><text x="515" y="46">Retrieve</text><text x="515" y="63" class="sub">pgvector · rerank</text></g>
+                <g class="node node-hot" tabindex="0" data-info="Generate React + Tailwind TSX with Claude, GPT or Gemini behind one provider interface — with fallbacks, retries and per-run cost caps."><rect x="450" y="172" width="130" height="56" rx="12"/><text x="515" y="198">Generate</text><text x="515" y="215" class="sub">Claude · GPT · Gemini</text></g>
+                <g class="node" tabindex="0" data-info="Render in a sandbox: esbuild + Tailwind + offline Chromium via Playwright, an import allow-list and CSP. Build errors go back to the model as a repair step."><rect x="235" y="172" width="130" height="56" rx="12"/><text x="300" y="198">Render</text><text x="300" y="215" class="sub">sandbox · Playwright</text></g>
+                <g class="node" tabindex="0" data-info="Evaluate: SSIM + pixel match + LLM critique. If the critique says “perfect” but the diff disagrees, the worst diff regions still become issues."><rect x="20" y="172" width="130" height="56" rx="12"/><text x="85" y="198">Evaluate</text><text x="85" y="215" class="sub">SSIM · pixel · critique</text></g>
+                <g class="node" tabindex="0" data-info="Patch the worst regions. A patch that makes things worse is reverted to the best snapshot; the loop stops on target, stagnation or budget."><rect x="235" y="324" width="130" height="56" rx="12"/><text x="300" y="350">Patch</text><text x="300" y="367" class="sub">best-snapshot revert</text></g>
+                <g class="node" tabindex="0" data-info="Human in the loop: LangGraph interrupts let you answer the agent’s questions or point at a region to refine. Postgres checkpoints survive restarts."><rect x="20" y="324" width="130" height="56" rx="12"/><text x="85" y="350">Review</text><text x="85" y="367" class="sub">human-in-the-loop</text></g>
+                <g class="node" tabindex="0" data-info="Export a runnable project, or save the run as a few-shot example for future generations."><rect x="450" y="324" width="130" height="56" rx="12"/><text x="515" y="350">Export</text><text x="515" y="367" class="sub">project · example</text></g>
+              </g>
+            </svg>
+            <p class="arch-info" aria-live="polite">First pass in lime, the self-correction loop in violet, the human checkpoint in blue, the export in orange.</p>
+          </div>
+        </div>
+
+        <div class="flag-stats">
+          <div data-reveal><b>0.<span data-count="96">0</span></b><span class="mono">recall@5, hybrid RAG</span></div>
+          <div data-reveal><b><span data-count="60">0</span>/60</b><span class="mono">benchmark renders built</span></div>
+          <div data-reveal><b>76→<span data-count="84">0</span><small>%</small></b><span class="mono">hardest screen, via the loop</span></div>
+          <div data-reveal><b><span data-count="0">0</span>/4</b><span class="mono">prompt injections followed</span></div>
+        </div>
+
+        <div class="decisions">
+          <article class="decision glass" data-reveal><span class="mono">01</span><h3>Score what you see</h3><p>A visual score from SSIM, pixel match and LLM critique — and the pixel diff outranks a critique that claims it’s perfect.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">02</span><h3>Never get worse</h3><p>Best-snapshot revert, stagnation stop, and iteration, time and cost budgets keep the loop from wandering.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">03</span><h3>Provider-agnostic</h3><p>Claude, GPT and Gemini behind one interface with fallback models, retries, mid-stream restarts and idle timeouts.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">04</span><h3>Untrusted in, untrusted out</h3><p>The screenshot is data, generated code runs offline in a sandboxed iframe, and visitor API keys are never stored or logged.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">05</span><h3>Measured, honestly</h3><p>Ablations on 15 screens × 4 variants, reported with their noise — the loop helps most on hard screens.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">06</span><h3>Observable</h3><p>Every LLM call streams to the UI and is traced in self-hosted Langfuse; runs survive restarts through Postgres checkpoints.</p></article>
+        </div>
+
+        <div class="chips flag-chips"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>Claude / GPT / Gemini</span><span>pgvector</span><span>Postgres</span><span>React 19</span><span>TanStack Query</span><span>SSE</span><span>Node + Fastify</span><span>esbuild</span><span>Playwright</span><span>axe-core</span><span>Langfuse</span><span>Docker</span></div>
+      </div>
+    </section>
+
+    <!-- 05 ORBIT BOARD -->
+    <section class="section flagship" id="orbit-board" data-scene>
+      <div class="wrap">
+        <header class="sec-head sec-head-row" data-reveal>
+          <div>
+            <span class="sec-num mono">05</span><span class="sec-tag mono">/ Real-time collaboration</span>
+            <h2 class="sec-title">Orbit Board,<br><em>in sync.</em></h2>
+            <p class="sec-sub">A collaborative Kanban planner: workspaces, boards, drag and drop, filters, comments, invites and live presence — secured in the database with Postgres row-level security.</p>
+          </div>
+          <div class="flag-links">
+            <a href="https://orbit-board-seven.vercel.app" target="_blank" rel="noopener" class="btn btn-solid" data-magnetic><span>Open the live app</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </header>
+
+        <div class="flag-grid">
+          <figure class="device glass" data-reveal>
+            <div class="device-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="device-url mono">orbit-board-seven.vercel.app/<b class="device-path">board</b></span>
+            </div>
+            <div class="device-screen">
+              <img class="active" data-screen="board" src="images/orbit-board.jpg" alt="Orbit Board product roadmap with four columns of task cards" width="1451" height="733" loading="lazy">
+              <img data-screen="card" src="images/orbit-card.jpg" alt="Task detail panel with status, assignee, priority, due date and comments" width="1451" height="733" loading="lazy">
+              <img data-screen="invite" src="images/orbit-invite.jpg" alt="Invite a teammate dialog" width="1451" height="733" loading="lazy">
+              <span class="scanline" aria-hidden="true"></span>
+            </div>
+            <div class="device-tabs" role="group" aria-label="Orbit Board screens">
+              <button class="active" aria-pressed="true" data-screen="board" data-caption="Board — drag cards between columns, search with ⌘K, filter by status, priority, label, assignee and due date; see who else is viewing.">Board</button>
+              <button aria-pressed="false" data-screen="card" data-caption="Card detail — status, assignee, priority, due date, labels and a persisted comment thread with authors and timestamps.">Card</button>
+              <button aria-pressed="false" data-screen="invite" data-caption="Invites — owners create private, email-bound, single-use links that expire after seven days.">Invite</button>
+            </div>
+            <figcaption class="device-caption">Board — drag cards between columns, search with ⌘K, filter by status, priority, label, assignee and due date; see who else is viewing.</figcaption>
+          </figure>
+
+          <div class="arch glass" data-reveal>
+            <span class="mono eyebrow">How a change syncs · hover a box</span>
+            <svg class="arch-svg" viewBox="0 0 600 400" role="img" aria-label="Orbit Board architecture: React SPA writes through a repository to Supabase Postgres with RLS; Realtime pushes row changes that invalidate the TanStack Query cache.">
+              <defs>
+                <path id="o-vercel-spa" d="M85 76 V172"/>
+                <path id="o-spa-auth" d="M150 186 L235 62"/>
+                <path id="o-spa-repo" d="M150 200 H235"/>
+                <path id="o-repo-pg" d="M365 200 H450"/>
+                <path id="o-repo-rpc" d="M365 186 L450 62"/>
+                <path id="o-pg-rt" d="M450 214 L365 338"/>
+                <path id="o-rt-cache" d="M235 352 H150"/>
+                <path id="o-cache-spa" d="M85 324 V228"/>
+                <path id="o-presence-rt" d="M450 352 H365"/>
+              </defs>
+              <g class="edges">
+                <use href="#o-vercel-spa"/><use href="#o-spa-auth"/><use href="#o-spa-repo"/><use href="#o-repo-pg"/><use href="#o-repo-rpc"/>
+                <use href="#o-pg-rt"/><use href="#o-rt-cache"/><use href="#o-cache-spa"/><use href="#o-presence-rt"/>
+              </g>
+              <g class="edge-labels mono">
+                <text x="160" y="192">mutate</text><text x="372" y="222">tables</text><text x="420" y="290">row changes</text>
+                <text x="156" y="344">invalidate</text><text x="92" y="282">refetch</text><text x="372" y="344">viewers</text><text x="92" y="130">serves</text>
+              </g>
+              <g class="packets">
+                <circle r="3.5" class="pk-lime"><animateMotion dur="1.3s" repeatCount="indefinite"><mpath href="#o-spa-repo"/></animateMotion></circle>
+                <circle r="3.5" class="pk-lime"><animateMotion dur="1.3s" begin=".4s" repeatCount="indefinite"><mpath href="#o-repo-pg"/></animateMotion></circle>
+                <circle r="3.5" class="pk-ice"><animateMotion dur="1.5s" begin=".8s" repeatCount="indefinite"><mpath href="#o-pg-rt"/></animateMotion></circle>
+                <circle r="3.5" class="pk-ice"><animateMotion dur="1.3s" begin="1.2s" repeatCount="indefinite"><mpath href="#o-rt-cache"/></animateMotion></circle>
+                <circle r="3.5" class="pk-ice"><animateMotion dur="1.3s" begin="1.6s" repeatCount="indefinite"><mpath href="#o-cache-spa"/></animateMotion></circle>
+                <circle r="3.5" class="pk-violet"><animateMotion dur="1.8s" begin=".3s" repeatCount="indefinite"><mpath href="#o-presence-rt"/></animateMotion></circle>
+                <circle r="3.5" class="pk-ember"><animateMotion dur="2s" begin=".6s" repeatCount="indefinite"><mpath href="#o-spa-auth"/></animateMotion></circle>
+                <circle r="3.5" class="pk-ember"><animateMotion dur="2s" begin="1.1s" repeatCount="indefinite"><mpath href="#o-repo-rpc"/></animateMotion></circle>
+              </g>
+              <g class="nodes">
+                <g class="node" tabindex="0" data-info="Vercel serves the Vite build and redeploys on every push to main. The browser only ever holds the public anon key."><rect x="20" y="20" width="130" height="56" rx="12"/><text x="85" y="46">Vercel</text><text x="85" y="63" class="sub">static SPA · CI deploys</text></g>
+                <g class="node" tabindex="0" data-info="Supabase Auth: sign-up with email confirmation, sign-in, session restore and password recovery. auth.uid() feeds every RLS policy."><rect x="235" y="20" width="130" height="56" rx="12"/><text x="300" y="46">Supabase Auth</text><text x="300" y="63" class="sub">sessions · recovery</text></g>
+                <g class="node" tabindex="0" data-info="Security-definer RPCs for invites and board management: hashed, email-bound, single-use invite tokens that expire after seven days."><rect x="450" y="20" width="130" height="56" rx="12"/><text x="515" y="46">Invite RPCs</text><text x="515" y="63" class="sub">hashed · single-use</text></g>
+                <g class="node" tabindex="0" data-info="React 19 + TypeScript SPA: drag and drop, ⌘K search, filters, keyboard shortcuts, a responsive drawer, and a localStorage demo mode."><rect x="20" y="172" width="130" height="56" rx="12"/><text x="85" y="198">React SPA</text><text x="85" y="215" class="sub">TypeScript · Vite</text></g>
+                <g class="node node-hot" tabindex="0" data-info="boardRepository: one layer for every read and write. It maps snake_case rows to UI types, joins profiles and labels, and falls back for older schemas."><rect x="235" y="172" width="130" height="56" rx="12"/><text x="300" y="198">Repository</text><text x="300" y="215" class="sub">typed data layer</text></g>
+                <g class="node" tabindex="0" data-info="Postgres: 11 tables with checks, indexes and triggers for timestamps, profiles and activity — and 35 row-level security policies as the real security boundary."><rect x="450" y="172" width="130" height="56" rx="12"/><text x="515" y="198">Postgres + RLS</text><text x="515" y="215" class="sub">11 tables · 35 policies</text></g>
+                <g class="node" tabindex="0" data-info="TanStack Query cache: 30 s stale time, refetch on focus, and no automatic mutation retries so a flaky network can’t create duplicate writes."><rect x="20" y="324" width="130" height="56" rx="12"/><text x="85" y="350">Query cache</text><text x="85" y="367" class="sub">TanStack Query</text></g>
+                <g class="node" tabindex="0" data-info="Board-scoped Realtime channels listen for Postgres changes and invalidate the matching queries, so the database stays the single source of truth."><rect x="235" y="324" width="130" height="56" rx="12"/><text x="300" y="350">Realtime</text><text x="300" y="367" class="sub">board channels</text></g>
+                <g class="node" tabindex="0" data-info="Presence on private, authorised channels shows who is viewing the same board right now."><rect x="450" y="324" width="130" height="56" rx="12"/><text x="515" y="350">Presence</text><text x="515" y="367" class="sub">who’s viewing</text></g>
+              </g>
+            </svg>
+            <p class="arch-info" aria-live="polite">Writes in lime, real-time sync in blue, presence in violet, auth and invite RPCs in orange.</p>
+          </div>
+        </div>
+
+        <div class="flag-stats">
+          <div data-reveal><b><span data-count="11">0</span></b><span class="mono">Postgres tables</span></div>
+          <div data-reveal><b><span data-count="35">0</span></b><span class="mono">row-level security policies</span></div>
+          <div data-reveal><b><span data-count="7">0</span>-day</b><span class="mono">single-use, email-bound invites</span></div>
+          <div data-reveal><b><span data-count="0">0</span></b><span class="mono">service-role keys in the browser</span></div>
+        </div>
+
+        <div class="decisions">
+          <article class="decision glass" data-reveal><span class="mono">01</span><h3>Security lives in the database</h3><p>The browser key is public by design; row-level security policies decide what every user can read and write.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">02</span><h3>Realtime invalidates, never patches</h3><p>Change events invalidate React Query data and the board refetches, so clients can’t drift from the database.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">03</span><h3>One data layer</h3><p>A typed repository wraps every table and RPC call, with a fallback query for deployments on an older schema.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">04</span><h3>Invites that can’t leak</h3><p>Tokens are hashed, bound to the invited email, single-use and expire after seven days — all enforced in SQL.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">05</span><h3>No duplicate writes</h3><p>Query retries are on, mutation retries are off, and stale time is tuned so boards stay fresh without double submits.</p></article>
+          <article class="decision glass" data-reveal><span class="mono">06</span><h3>Works without a backend</h3><p>Demo mode seeds a board in localStorage, and keyboard shortcuts plus a mobile drawer make it fast anywhere.</p></article>
+        </div>
+
+        <div class="chips flag-chips"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Supabase</span><span>Postgres</span><span>Row-level security</span><span>Realtime</span><span>TanStack Query</span><span>Vercel</span></div>
+      </div>
+    </section>
+
+    <!-- 06 OPEN SOURCE -->
+    <section class="section oss" id="open-source" data-scene>
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num mono">06</span><span class="sec-tag mono">/ Open source</span>
+          <h2 class="sec-title">Contributing<br><em>upstream.</em></h2>
+          <p class="sec-sub">Fixes merged into projects other people depend on, reviewed by their maintainers.</p>
+        </header>
+
+        <div class="oss-flow glass" data-reveal>
+          <span class="mono eyebrow">What the website sees · before vs after</span>
+          <svg class="arch-svg flow-svg" viewBox="0 0 900 250" role="img" aria-label="Before the fix, headless Chromium sends HeadlessChrome headers and the bot-protected site blocks the test. After the fix the headers are clean and the test runs.">
+            <defs>
+              <path id="f-before-1" d="M190 62 H520"/>
+              <path id="f-before-2" d="M680 62 H730"/>
+              <path id="f-after-1" d="M190 188 H520"/>
+              <path id="f-after-2" d="M680 188 H730"/>
+            </defs>
+            <g class="edges"><use href="#f-before-1"/><use href="#f-before-2"/><use href="#f-after-1"/><use href="#f-after-2"/></g>
+            <g class="flow-tags mono">
+              <rect x="232" y="36" width="250" height="20" rx="6" class="tag-bad"/><text x="357" y="50" class="t-bad">User-Agent: HeadlessChrome/131</text>
+              <rect x="232" y="70" width="250" height="20" rx="6" class="tag-bad"/><text x="357" y="84" class="t-bad">Sec-CH-UA: "HeadlessChrome"</text>
+              <rect x="232" y="162" width="250" height="20" rx="6" class="tag-good"/><text x="357" y="176" class="t-good">User-Agent: Chrome/131 ✓</text>
+              <rect x="232" y="196" width="250" height="20" rx="6" class="tag-good"/><text x="357" y="210" class="t-good">Sec-CH-UA: "Google Chrome" ✓</text>
+            </g>
+            <g class="packets">
+              <circle r="4" class="pk-bad"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#f-before-1"/></animateMotion></circle>
+              <circle r="4" class="pk-lime"><animateMotion dur="1.8s" begin=".5s" repeatCount="indefinite"><mpath href="#f-after-1"/></animateMotion></circle>
+              <circle r="4" class="pk-lime"><animateMotion dur="1s" begin=".2s" repeatCount="indefinite"><mpath href="#f-after-2"/></animateMotion></circle>
+            </g>
+            <g class="nodes">
+              <g class="node"><rect x="20" y="34" width="170" height="56" rx="12"/><text x="105" y="60">Headless shell</text><text x="105" y="77" class="sub">before</text></g>
+              <g class="node node-hot"><rect x="20" y="160" width="170" height="56" rx="12"/><text x="105" y="186">New headless + UA fix</text><text x="105" y="203" class="sub">this PR</text></g>
+              <g class="node"><rect x="520" y="34" width="160" height="56" rx="12"/><text x="600" y="60">Bot-protected site</text><text x="600" y="77" class="sub">reads the headers</text></g>
+              <g class="node"><rect x="520" y="160" width="160" height="56" rx="12"/><text x="600" y="186">Bot-protected site</text><text x="600" y="203" class="sub">reads the headers</text></g>
+              <g class="result result-bad"><rect x="730" y="34" width="150" height="56" rx="12"/><text x="805" y="60">403 · blocked</text><text x="805" y="77" class="sub">test run fails</text></g>
+              <g class="result result-good"><rect x="730" y="160" width="150" height="56" rx="12"/><text x="805" y="186">200 · OK</text><text x="805" y="203" class="sub">test runs on CI</text></g>
+            </g>
+          </svg>
+        </div>
+
+        <article class="terminal" data-reveal>
+          <div class="term-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="mono term-path">mozarkai/optics-framework — pull/916</span>
+            <span class="merged mono"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v5.256a2.25 2.25 0 1 0 1.5 0V9.25c.627.47 1.406.75 2.25.75h2.128a2.251 2.251 0 1 0 0-1.5H7.250A2.25 2.25 0 0 1 5 6.25v-.878ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8-2.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/></svg>Merged · Dec 2026</span>
+          </div>
+          <div class="term-body">
+            <p class="mono term-meta">Open-source test automation for Android, iOS, web &amp; smart TV · 500+ ★ · Python · Playwright</p>
+            <h3 class="term-title">Stopped headless Chromium from telling websites it is automated.</h3>
+            <div class="term-cols">
+              <div><span class="mono step">01 · the issue</span><p>Headless Chromium named itself <code>HeadlessChrome</code> in its User-Agent and Sec-CH-UA client hints. Bot-protected sites read that as automation and could block test runs on CI (<a href="https://github.com/mozarkai/optics-framework/issues/683" target="_blank" rel="noopener">#683</a>).</p></div>
+              <div><span class="mono step">02 · the fix</span><p>Launched Chromium in its new headless mode with a logged fallback for older Playwright installs, read the browser’s real UA from a throwaway context and stripped <code>Headless</code> — correct on every OS. Remote browsers, saved profiles and Electron keep what they report.</p></div>
+              <div><span class="mono step">03 · the proof</span><p>Measured four setups against a local header-recording server: only both changes together cleared both headers. Added integration tests running real Chromium on Ubuntu, Windows and macOS CI; worked through review by the maintainer, CodeRabbit and Greptile.</p></div>
+            </div>
+            <div class="matrix" role="table" aria-label="Headers reported by each setup">
+              <div class="m-row m-head" role="row"><span role="columnheader">Setup</span><span role="columnheader">User-Agent</span><span role="columnheader">Sec-CH-UA</span></div>
+              <div class="m-row" role="row"><span role="cell">Headless shell (before)</span><span role="cell" class="bad">HeadlessChrome</span><span role="cell" class="bad">HeadlessChrome</span></div>
+              <div class="m-row" role="row"><span role="cell">New headless only</span><span role="cell" class="bad">HeadlessChrome</span><span role="cell" class="good">clean</span></div>
+              <div class="m-row" role="row"><span role="cell">User-agent override only</span><span role="cell" class="good">clean</span><span role="cell" class="bad">HeadlessChrome</span></div>
+              <div class="m-row m-win" role="row"><span role="cell">Both (this PR)</span><span role="cell" class="good">clean</span><span role="cell" class="good">clean</span></div>
+            </div>
+            <div class="term-foot">
+              <div class="chips"><span>Python</span><span>Playwright</span><span>Chromium</span><span>pytest</span><span>GitHub Actions</span></div>
+              <div class="term-links mono">
+                <a href="https://github.com/mozarkai/optics-framework/pull/916" target="_blank" rel="noopener">Pull request ↗</a>
+                <a href="https://github.com/mozarkai/optics-framework/issues/683" target="_blank" rel="noopener">Issue ↗</a>
+                <a href="https://github.com/mozarkai/optics-framework/commit/4440685a4410258e7f645489364617441d06cff9" target="_blank" rel="noopener">Merged commit ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="flag-stats">
+          <div data-reveal><b><span data-count="500">0</span>+</b><span class="mono">GitHub stars upstream</span></div>
+          <div data-reveal><b><span data-count="4">0</span></b><span class="mono">setups measured for headers</span></div>
+          <div data-reveal><b><span data-count="3">0</span> OS</b><span class="mono">real-Chromium tests in CI</span></div>
+          <div data-reveal><b><span data-count="3">0</span></b><span class="mono">reviewers: maintainer + 2 bots</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 SKILLS -->
+    <section class="section skills" id="skills" data-scene>
+      <div class="wrap skills-grid">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num mono">07</span><span class="sec-tag mono">/ Toolkit</span>
+          <h2 class="sec-title">Tools for<br><em>the right job.</em></h2>
+          <p class="sec-sub">Drag the sphere to spin it. Pick a group to light it up.</p>
+          <div class="legend" role="group" aria-label="Filter skills">
+            <button class="active" data-cat="all" aria-pressed="true"><i></i>Everything</button>
+            <button data-cat="lang" aria-pressed="false"><i></i>Languages</button>
+            <button data-cat="fe" aria-pressed="false"><i></i>Frontend &amp; platforms</button>
+            <button data-cat="be" aria-pressed="false"><i></i>Backend &amp; data</button>
+            <button data-cat="ai" aria-pressed="false"><i></i>Generative AI &amp; automation</button>
+            <button data-cat="tools" aria-pressed="false"><i></i>Tools &amp; integration</button>
+          </div>
+        </header>
+        <div class="sphere-wrap" data-reveal>
+          <ul class="sphere" id="sphere" aria-label="Skills"></ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 08 EDUCATION -->
+    <section class="section education" id="education" data-scene>
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num mono">08</span><span class="sec-tag mono">/ Education</span>
+          <h2 class="sec-title">The foundation<br><em>underneath.</em></h2>
+        </header>
+        <div class="edu">
+          <div class="edu-row" data-reveal>
+            <span class="mono when">2020 — 2024</span>
+            <div><h3>Raj Kumar Goel Institute of Technology</h3><p class="muted">B.Tech · Computer Science and Engineering</p></div>
+            <span class="score"><b>8.36</b><i class="mono">/10 GPA</i></span>
+          </div>
+          <div class="edu-row" data-reveal>
+            <span class="mono when">2017 — 2019</span>
+            <div><h3>Gautam Public Sr. Sec. School</h3><p class="muted">CBSE · Grade 12: 93.80% · Grade 10: GPA 9.6/10</p></div>
+            <span class="score"><b>93.8</b><i class="mono">% Grade 12</i></span>
+          </div>
+        </div>
+        <div class="learning glass" data-reveal>
+          <span class="mono eyebrow">Always learning</span>
+          <p><b><span data-count="1500">0</span>+</b> DSA problems solved across
+            <a href="https://auth.geeksforgeeks.org/user/shivamrathorgvh7" target="_blank" rel="noopener">GeeksforGeeks</a>,
+            <a href="https://leetcode.com/shivam_rathore43/" target="_blank" rel="noopener">LeetCode</a> and
+            <a href="https://www.codingninjas.com/codestudio/profile/shivam_rathore" target="_blank" rel="noopener">CodeStudio</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 CONTACT -->
+    <section class="contact" id="contact" data-scene>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Full-stack engineering ✦ React ✦ Node.js ✦ AI agents ✦ Real-time systems ✦ Open source ✦&nbsp;</span>
+          <span>Full-stack engineering ✦ React ✦ Node.js ✦ AI agents ✦ Real-time systems ✦ Open source ✦&nbsp;</span>
+        </div>
+      </div>
+      <div class="wrap contact-inner">
+        <p class="kicker mono" data-reveal>Have something in mind?</p>
+        <h2 class="contact-title" data-reveal>Let’s build something <em>worth remembering.</em></h2>
+        <div class="contact-actions" data-reveal>
+          <a href="mailto:srathore4315@gmail.com" class="btn btn-solid btn-xl" data-magnetic><span>Get in touch</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <button class="copy mono" data-copy="srathore4315@gmail.com"><span class="copy-text">srathore4315@gmail.com</span><span class="copy-hint">click to copy</span></button>
+        </div>
+      </div>
+      <footer class="footer wrap mono">
+        <span>© 2026 Shivam Rathore</span>
+        <span>Hand-coded with Three.js &amp; custom shaders</span>
+        <span class="foot-links">
+          <a href="https://github.com/shivam9089" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/shivamrathore-/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="images/Shivam_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a href="#home">Top ↑</a>
+        </span>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
