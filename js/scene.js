@@ -146,7 +146,7 @@ const POSES_WIDE = [
   { x: 0, y: .05, s: 1.6, amp: .26, dim: .5, phase: [0.0, 0.33, 0.67], tint: 'lime', spin: 1.4 },
 ];
 const POSES_NARROW = [
-  { x: 0, y: .5, s: .9, amp: .2, dim: .8, phase: [0.0, 0.33, 0.67], tint: 'lime', spin: 1 },
+  { x: .1, y: .66, s: .78, amp: .2, dim: .6, phase: [0.0, 0.33, 0.67], tint: 'lime', spin: 1 },
   { x: .9, y: .75, s: .7, amp: .2, dim: .45, phase: [0.5, 0.6, 0.75], tint: 'violet', spin: .7 },
   { x: -.95, y: .3, s: .75, amp: .24, dim: .45, phase: [0.05, 0.15, 0.3], tint: 'ember', spin: 1.2 },
   { x: -.9, y: .8, s: .7, amp: .22, dim: .45, phase: [0.15, 0.45, 0.75], tint: 'violet', spin: 1 },
