@@ -17,6 +17,7 @@ const state = {
   pointer: { x: 0, y: 0 },  // normalized -1..1
   client: { x: innerWidth / 2, y: innerHeight / 2 },
   reduceMotion,
+  paused: false,           // true while the mobile menu covers the page
   onOrbHover: () => {},
 };
 
@@ -314,6 +315,8 @@ function computeScene() {
 }
 
 function onFrame() {
+  // the page is frozen under the open menu: keep header, progress and scene as they were
+  if (state.paused) { requestAnimationFrame(onFrame); return; }
   const y = scrollY;
   const dy = y - lastY;
   lastY = y;
@@ -357,14 +360,36 @@ requestAnimationFrame(onFrame);
 /* ---------------- Mobile menu ---------------- */
 const menuBtn = $('.menu-btn');
 const overlay = $('#overlay-nav');
+let lockedY = 0;
 function setMenu(open) {
+  const isOpen = document.body.classList.contains('menu-open');
+  if (open === isOpen) return;
   menuBtn.setAttribute('aria-expanded', String(open));
   menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   overlay.classList.toggle('is-open', open);
-  document.body.classList.toggle('menu-open', open);
+  if (open) {
+    // freeze the page where it is (body becomes position: fixed, offset by the scroll)
+    lockedY = scrollY;
+    document.body.style.top = `-${lockedY}px`;
+    document.body.classList.add('menu-open');
+  } else {
+    document.body.classList.remove('menu-open');
+    document.body.style.top = '';
+    document.documentElement.style.scrollBehavior = 'auto';
+    scrollTo(0, lockedY);
+    document.documentElement.style.scrollBehavior = '';
+  }
+  state.paused = open; // the 3D scene stops rendering behind the menu
+  lastY = scrollY;
 }
 menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-$$('a', overlay).forEach(a => a.addEventListener('click', () => setMenu(false)));
+$$('a', overlay).forEach(a => a.addEventListener('click', e => {
+  // close first (restores the page position), then scroll to the section
+  e.preventDefault();
+  setMenu(false);
+  const target = document.querySelector(a.getAttribute('href'));
+  if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }));
+}));
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
 /* ---------------- Clock (IST) ---------------- */

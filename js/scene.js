@@ -340,6 +340,7 @@ export function initScene(canvas, state) {
 
   function frame() {
     if (!running) return;
+    if (state.paused) { clock.getDelta(); requestAnimationFrame(frame); return; }
     const dt = Math.min(clock.getDelta(), 1 / 20);
     const speed = state.reduceMotion ? .25 : 1;
     elapsed += dt * speed;
